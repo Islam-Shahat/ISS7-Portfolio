@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Islam El-Shahat | Full-Stack MERN Developer & Instructor</title>
+  <meta name="description" content="Islam El-Shahat — Full-Stack Web Developer (MERN Stack) & Web Development Instructor. React, Node.js, Express, MongoDB and RESTful APIs." />
+  <meta name="keywords" content="Islam El-Shahat, Full Stack Developer, MERN Stack, React, Node.js, MongoDB, Express, Web Development Instructor, Egypt" />
+  <meta name="author" content="Islam El-Shahat" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0A0E2E" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=iss7" />
+
+  <!-- Social preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Islam El-Shahat Portfolio" />
+  <meta property="og:title" content="Islam El-Shahat | Full-Stack Developer & Instructor" />
+  <meta property="og:description" content="I build scalable web apps and REST APIs with the MERN stack, and teach web development." />
+  <meta property="og:url" content="https://eslam-yasser-portfolio.vercel.app/" />
+  <meta property="og:image" content="/assets/img/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Islam El-Shahat | Full-Stack Developer & Instructor" />
+  <meta name="twitter:description" content="I build scalable web apps and REST APIs with the MERN stack, and teach web development." />
+  <meta name="twitter:image" content="/assets/img/og-image.png" />
+
+  <!-- Preload critical Hero LCP assets -->
+  <link rel="preload" as="image" href="/src/assets/me-960.webp" type="image/webp" fetchpriority="high" media="(max-width: 900px)" />
+  <link rel="preload" as="image" href="/src/assets/me.webp" type="image/webp" fetchpriority="high" media="(min-width: 901px)" />
+
+  <!-- Preconnect External CDNs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+
+  <!-- Preload Critical Fonts to prevent layout shifts (CLS) -->
+  <link rel="preload" href="https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdnoLmvDIaI.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/bricolagegrotesque/v9/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInHWVyNJ.woff2" as="font" type="font/woff2" crossorigin />
+
+  <!-- Non-blocking Google Fonts with font-display: optional to eliminate CLS -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=optional" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=optional" rel="stylesheet" />
+  </noscript>
+
+  <!-- Asynchronous Font Awesome 6.5.2 -->
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  </noscript>
+
+  <!-- Pre-render theme script & scroll restoration configuration -->
+  <script>
+    try {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      var saved = localStorage.getItem('theme');
+      var theme = saved === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch(e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+    document.documentElement.classList.add('js');
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

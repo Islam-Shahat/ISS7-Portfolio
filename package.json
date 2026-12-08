@@ -1,0 +1,14 @@
+{
+  "name": "eslam-yasser-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Full-Stack Portfolio - Eslam Yasser",
+  "scripts": {
+    "dev": "npm --prefix client run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build": "npm --prefix client install && npm --prefix client run build",
+    "postinstall": "npm --prefix server install",
+    "start": "npm --prefix server start"
+  }
+}

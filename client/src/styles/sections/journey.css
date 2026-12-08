@@ -1,0 +1,185 @@
+/* ---------- Journey / timeline ---------- */
+.tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px;
+  margin-bottom: 2.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  user-select: none;
+}
+
+.tab {
+  padding: 0.6rem 1.3rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--mut);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.25s, background 0.3s var(--ease), box-shadow 0.3s, border-color 0.3s;
+}
+
+.tab:hover {
+  color: var(--strong);
+}
+
+.tab.is-active {
+  color: var(--accent-ink, #0B1030) !important;
+  background: var(--accent-hex, #FFE14D);
+  border-color: var(--accent-hex, #FFE14D);
+  font-weight: 700;
+  box-shadow: 0 4px 18px -2px rgba(255, 225, 77, 0.45);
+}
+
+:root[data-theme="light"] .tabs {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(11, 16, 48, 0.12);
+  box-shadow: 0 4px 16px rgba(11, 16, 48, 0.05);
+}
+
+:root[data-theme="light"] .tab.is-active {
+  color: #ffffff !important;
+  background: hsl(var(--brand));
+  border-color: hsl(var(--brand));
+  box-shadow: 0 4px 16px -2px hsl(var(--brand) / 0.45);
+}
+
+.timeline {
+  position: relative;
+  padding-left: clamp(2.4rem, 5vw, 4rem);
+  width: 100%;
+  max-width: 100%;
+  min-height: 260px;
+}
+
+.timeline__line {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.timeline__fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+  transform: scaleY(var(--fill, 0));
+  background: linear-gradient(to bottom, hsl(var(--brand)), hsl(var(--violet)));
+}
+
+.panel {
+  display: none;
+}
+
+.panel.is-active {
+  display: grid;
+  gap: 1.6rem;
+  animation: panelIn 0.7s var(--ease);
+}
+
+.tl {
+  position: relative;
+}
+
+.tl__dot {
+  position: absolute;
+  left: calc(-1 * clamp(2.4rem, 5vw, 4rem) + 1px);
+  top: 2rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--dim);
+  transition: border-color 0.4s, background 0.4s, box-shadow 0.4s;
+}
+
+.tl.is-lit .tl__dot {
+  border-color: hsl(var(--brand));
+  background: hsl(var(--brand));
+  box-shadow: 0 0 0 6px hsl(var(--brand) / 0.18), 0 0 24px hsl(var(--brand));
+}
+
+.tl__card {
+  position: relative;
+  padding: 1.7rem 1.9rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+  transition: transform 0.5s var(--ease), border-color 0.3s;
+}
+
+.tl__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(380px circle at var(--mx) var(--my), hsl(var(--brand) / 0.14), transparent 60%);
+}
+
+.tl__card:hover {
+  transform: translateX(8px);
+  border-color: hsl(var(--brand) / 0.35);
+}
+
+.tl__card:hover::before {
+  opacity: 1;
+}
+
+.tl__card time {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: hsl(var(--brand));
+}
+
+.tl__card h3 {
+  margin: 0.5rem 0 0.2rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.55rem;
+  letter-spacing: -0.025em;
+}
+
+.tl__org {
+  color: var(--ink);
+  font-weight: 500;
+  margin-bottom: 0.7rem;
+}
+
+.tl__card p:last-child {
+  color: var(--mut);
+  max-width: 58ch;
+}
+
+@media (max-width: 540px) {
+  .tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    gap: 3px;
+    padding: 4px;
+    margin-bottom: 1.8rem;
+  }
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .tab {
+    flex-shrink: 0;
+    padding: 0.45rem 1rem;
+    font-size: 0.84rem;
+    white-space: nowrap;
+  }
+}
+

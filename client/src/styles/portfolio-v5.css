@@ -1,0 +1,32 @@
+/* =========================================================
+   ESLAM YASSER · PORTFOLIO CORE STYLESHEET (MODULAR BUNDLE)
+   Clean Enterprise CSS Architecture
+   ========================================================= */
+
+/* --- Base & Tokens --- */
+@import './base/variables.css';
+@import './base/reset.css';
+@import './base/animations.css';
+
+/* --- Shared Components --- */
+@import './components/buttons.css';
+@import './components/navbar.css';
+@import './components/footer.css';
+@import './components/sections-common.css';
+
+/* --- Page Sections --- */
+@import './sections/hero.css';
+@import './sections/strip.css';
+@import './sections/about.css';
+@import './sections/services.css';
+@import './sections/projects.css';
+@import './sections/skills.css';
+@import './sections/journey.css';
+@import './sections/vault.css';
+@import './sections/testimonials.css';
+@import './sections/contact.css';
+
+/* --- Keyframes, Responsive & Accessibility --- */
+@import './base/keyframes.css';
+@import './base/responsive.css';
+@import './base/reduced-motion.css';

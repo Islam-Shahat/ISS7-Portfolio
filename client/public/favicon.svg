@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <!-- Deep Navy Glass Background -->
+    <radialGradient id="fav-bg" cx="50%" cy="25%" r="85%">
+      <stop offset="0%" stop-color="#121742" />
+      <stop offset="60%" stop-color="#0A0E2E" />
+      <stop offset="100%" stop-color="#070A20" />
+    </radialGradient>
+
+    <!-- Cobalt Primary Brand Gradient -->
+    <linearGradient id="fav-primary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4D5FFF" />
+      <stop offset="50%" stop-color="#2438F5" />
+      <stop offset="100%" stop-color="#1B2BD0" />
+    </linearGradient>
+
+    <!-- Sun Yellow Secondary Gradient -->
+    <linearGradient id="fav-secondary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF285" />
+      <stop offset="50%" stop-color="#FFE14D" />
+      <stop offset="100%" stop-color="#E6C429" />
+    </linearGradient>
+
+    <!-- Border Gradient -->
+    <linearGradient id="fav-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2438F5" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#FFE14D" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#0A0E2E" stop-opacity="0.8" />
+    </linearGradient>
+
+    <filter id="fav-glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Container -->
+  <rect x="4" y="4" width="92" height="92" rx="24" fill="url(#fav-bg)" stroke="url(#fav-border)" stroke-width="2" />
+
+  <!-- Ambient Glow -->
+  <circle cx="50" cy="50" r="30" fill="#2438F5" opacity="0.16" filter="url(#fav-glow)" />
+
+  <g filter="url(#fav-glow)">
+    <!-- Creative 'I' pillar + spark dot -->
+    <circle cx="21" cy="24" r="3.8" fill="url(#fav-secondary)" />
+    <path d="M 21 34 V 72" stroke="url(#fav-primary)" stroke-width="7.2" stroke-linecap="round" fill="none" />
+
+    <!-- Flowing Geometric 'S' -->
+    <path d="M 52 33 C 51 28.5 46.5 27.5 41.5 27.5 C 35.5 27.5 31.5 30.8 31.5 36.2 C 31.5 42.2 36.5 44.8 42.5 47.6 C 48.5 50.4 53 53.5 53 60.5 C 53 67.5 47.5 72 40.5 72 C 35 72 31.5 69.5 30.5 65.5" stroke="url(#fav-primary)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+    <!-- Sharp Dynamic '7' -->
+    <path d="M 59 28 H 81 L 64 72" stroke="url(#fav-secondary)" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+    <!-- Dot & Spark -->
+    <circle cx="80" cy="71" r="3.4" fill="#FFE14D" />
+    <path d="M 85 16 L 86.4 20.2 L 90.6 21.6 L 86.4 23 L 85 27.2 L 83.6 23 L 79.4 21.6 L 83.6 20.2 Z" fill="#FFE14D" opacity="0.95" />
+  </g>
+</svg>

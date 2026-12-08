@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "cv-active-eslam",
+    "name": "EslamCV.pdf",
+    "version": "v2.0",
+    "pdfFile": "/uploads/cv/EslamCV.pdf",
+    "originalName": "EslamCV.pdf",
+    "fileSize": 74803,
+    "active": true,
+    "createdAt": "2026-09-14T12:00:00.000Z",
+    "updatedAt": "2026-09-14T12:00:00.000Z"
+  }
+]

@@ -1,0 +1,31 @@
+[
+  {
+    "_id": "6b152deaaf3abdebf3ab69a2",
+    "title": "Aqario Luxe",
+    "category": "MERN Stack",
+    "description": "Developed a scalable real estate platform (Aqario Luxe) using the MERN stack with clean, maintainable architecture. Implemented a freemium model with secure payment integration for user transactions, structured MongoDB database design, and Git version control.",
+    "coverImage": "https://res.cloudinary.com/azk1xpfi/image/upload/v1794494876/portfolio/image/v6wmimhpmvogtbywkcty.jpg",
+    "image": "https://res.cloudinary.com/azk1xpfi/image/upload/v1794494876/portfolio/image/v6wmimhpmvogtbywkcty.jpg",
+    "gallery": [],
+    "images": [],
+    "date": "March 2026 – June 2026",
+    "subtitle": "Real Estate Management System",
+    "fullDescription": "",
+    "demo": "https://aqario-luxe.vercel.app/",
+    "github": "https://github.com/Islam-Shahat",
+    "technologies": [
+      "React",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "JWT Auth"
+    ],
+    "isFeatured": false,
+    "status": "published",
+    "orderIndex": 1,
+    "createdAt": "2026-12-06T09:42:02.761Z",
+    "updatedAt": "2026-12-06T09:42:02.761Z",
+    "__v": 0,
+    "id": "6b152deaaf3abdebf3ab69a2"
+  }
+]
