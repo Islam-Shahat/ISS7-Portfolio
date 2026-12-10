@@ -573,6 +573,17 @@ export const AdminDashboard = () => {
             <InquiriesTab
               inquiries={inquiries}
               handleDeleteInquiry={(id, name) => triggerDelete('inquiry', id, name)}
+              isRefreshing={loading}
+              onRefresh={() => {
+                setLoading(true);
+                inquiryApi.getAll()
+                  .then(res => {
+                    setInquiries(res.data.data || res.data || []);
+                    showToast('تم تحديث صندوق الرسائل', 'success');
+                  })
+                  .catch(err => showToast(err.response?.data?.message || 'فشل في تحديث الرسائل', 'error'))
+                  .finally(() => setLoading(false));
+              }}
             />
           )}
 

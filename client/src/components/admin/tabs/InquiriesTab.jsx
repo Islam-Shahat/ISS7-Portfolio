@@ -1,7 +1,7 @@
 import React from 'react';
 import { IconMail } from '../../../assets/icons';
 
-export const InquiriesTab = ({ inquiries, handleDeleteInquiry }) => {
+export const InquiriesTab = ({ inquiries, handleDeleteInquiry, onRefresh, isRefreshing }) => {
   return (
     <div>
       {/* Header */}
@@ -12,9 +12,23 @@ export const InquiriesTab = ({ inquiries, handleDeleteInquiry }) => {
             استعرض رسائل العملاء، طلبات التوظيف، وعروض المشاريع الواردة من نموذج الاتصال
           </p>
         </div>
-        <div className="admin-stat-pill">
-          <span>إجمالي الرسائل:</span>
-          <b>{inquiries.length}</b>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+          {onRefresh && (
+            <button
+              type="button"
+              onClick={onRefresh}
+              disabled={isRefreshing}
+              className="admin-btn admin-btn--secondary"
+              style={{ fontSize: '0.85rem', padding: '0.5rem 0.95rem' }}
+            >
+              <i className={`fa-solid fa-rotate-right ${isRefreshing ? 'fa-spin' : ''}`}></i>
+              <span>{isRefreshing ? 'جاري التحديث...' : 'تحديث الرسائل'}</span>
+            </button>
+          )}
+          <div className="admin-stat-pill">
+            <span>إجمالي الرسائل:</span>
+            <b>{inquiries.length}</b>
+          </div>
         </div>
       </div>
 

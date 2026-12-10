@@ -45,11 +45,15 @@ export const ContactSection = () => {
         setStatus({ state: 'error', message: res.data?.message || 'Failed to send message. Please try again.' });
       }
     } catch (err) {
-      setStatus({
-        state: 'error',
-        message: 'Could not connect to server. Please email directly at islam.shahat.net@gmail.com'
-      });
-      window.location.href = `mailto:islam.shahat.net@gmail.com?subject=Contact from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message)}`;
+      const serverMsg = err.response?.data?.message;
+      if (serverMsg) {
+        setStatus({ state: 'error', message: serverMsg });
+      } else {
+        setStatus({
+          state: 'error',
+          message: 'Could not connect to server. Please email directly at islam.shahat.net@gmail.com'
+        });
+      }
     }
   };
 

@@ -21,10 +21,10 @@ const fallbackInquiries = [
   }
 ];
 
-// Strict Contact Rate Limiter: 5 messages per 15 minutes per IP
+// Contact Rate Limiter: 20 messages per 15 minutes per IP
 const contactLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 5,
+  max: 20,
   standardHeaders: true,
   legacyHeaders: false,
   message: {
@@ -38,7 +38,7 @@ const validateInquiry = [
   body('name')
     .trim()
     .notEmpty().withMessage('Name is required (الاسم مطلوب)')
-    .isLength({ min: 2, max: 100 }).withMessage('Name must be between 2 and 100 characters')
+    .isLength({ min: 1, max: 100 }).withMessage('Name must be between 1 and 100 characters')
     .escape(),
   body('email')
     .trim()
@@ -48,7 +48,7 @@ const validateInquiry = [
   body('message')
     .trim()
     .notEmpty().withMessage('Message is required (نص الرسالة مطلوب)')
-    .isLength({ min: 5, max: 5000 }).withMessage('Message must be between 5 and 5000 characters')
+    .isLength({ min: 2, max: 5000 }).withMessage('Message must be between 2 and 5000 characters')
     .escape(),
   body('subject')
     .optional()
@@ -131,6 +131,7 @@ router.post('/', contactLimiter, validateInquiry, async (req, res) => {
 
 const handleGetInquiries = async (req, res) => {
   try {
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate');
     if (isMongoReady()) {
       const inquiries = await Inquiry.find().sort({ createdAt: -1 });
       const unreadCount = await Inquiry.countDocuments({ status: 'unread' });
