@@ -15,15 +15,15 @@
 
 .proj {
   position: sticky;
-  top: calc(var(--nav-h, 76px) + 52px + var(--n, 0) * 16px);
+  top: calc(var(--nav-h, 76px) + 46px + var(--n, 0) * 8px);
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
   gap: clamp(1.5rem, 3vw, 3rem);
   align-items: center;
-  min-height: min(560px, 72svh);
+  min-height: auto;
   margin-top: 42px;
-  margin-bottom: clamp(1.4rem, 3.8vh, 2.4rem);
-  padding: clamp(1.7rem, 3.4vw, 3rem);
+  margin-bottom: clamp(6rem, 16vh, 10rem);
+  padding: clamp(1.4rem, 2.6vw, 2.35rem);
   border-radius: 0 32px 32px 32px;
   overflow: visible;
   border: 1px solid hsl(var(--accent) / 0.34);
@@ -188,22 +188,22 @@
 }
 
 .proj h3 {
-  margin-top: 1rem;
+  margin-top: 0.65rem;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2rem, 4vw, 3.3rem);
-  line-height: 1;
+  font-size: clamp(1.75rem, 3.2vw, 2.8rem);
+  line-height: 1.04;
   letter-spacing: -0.04em;
 }
 
 .proj__sub {
-  margin-top: 0.5rem;
+  margin-top: 0.45rem;
   color: hsl(var(--accent));
   font-weight: 600;
 }
 
 .proj__desc {
-  margin: 1.1rem 0 1.4rem;
+  margin: 0.85rem 0 1.1rem;
   color: var(--mut);
   max-width: 52ch;
 }
@@ -224,7 +224,7 @@
 .proj__links {
   display: flex;
   gap: 0.7rem;
-  margin-top: 1.6rem;
+  margin-top: 1.15rem;
 }
 
 /* mockups */
