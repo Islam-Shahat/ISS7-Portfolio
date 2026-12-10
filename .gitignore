@@ -33,3 +33,6 @@ Thumbs.db
 # === Local Uploads (Dynamic Files) ===
 server/uploads/*
 !server/uploads/.gitkeep
+.vercel/
+.vercel
+.env*
