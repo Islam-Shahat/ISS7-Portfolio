@@ -361,56 +361,55 @@ export const HeroWorkstation = () => {
             <HeroLocation />
           </motion.aside>
 
-          {/* Layer 6: Stage 3 About Glass Card */}
+          {/* Layer 5-6: Stage 3 Column (Live Code on top + About Glass Card below, never overlapping) */}
           {!prefersReducedMotion && (
-            <motion.div
-              className="hero__about-card"
-              style={{ opacity: aboutOpacity, x: aboutX }}
-            >
-              <span className="hero__about-kicker">01 / ABOUT</span>
-              <h2 className="hero__about-title">
-                Full stack MERN developer, from Egypt.
-              </h2>
-              <p className="hero__about-desc">
-                Third-year Computers &amp; Information student building real-world
-                platforms, RESTful APIs, and scalable dashboards with MongoDB,
-                Express, React, and Node.js.
-              </p>
-            </motion.div>
-          )}
-
-          {/* Layer 5: Stage 3 Live Code Window */}
-          {!prefersReducedMotion && (
-            <motion.div
-              className="hero__fx"
-              aria-hidden="true"
-              style={{ opacity: fxOpacity }}
-            >
-              <div className="hero__fx-win">
-                <div className="hero__fx-dots">
-                  <i></i><i></i><i></i>
-                  <span>routes/projects.js</span>
+            <div className="hero__stage3-col">
+              <motion.div
+                className="hero__fx"
+                aria-hidden="true"
+                style={{ opacity: fxOpacity }}
+              >
+                <div className="hero__fx-win">
+                  <div className="hero__fx-dots">
+                    <i></i><i></i><i></i>
+                    <span>routes/projects.js</span>
+                  </div>
+                  <pre className="hero__fx-pre">
+                    {renderHighlightedCode(
+                      LIVE_CODE_TEXT.slice(
+                        0,
+                        Math.floor(codeProgress * LIVE_CODE_TEXT.length)
+                      )
+                    )}
+                    <span className="hero__fx-cur" />
+                  </pre>
                 </div>
-                <pre className="hero__fx-pre">
-                  {renderHighlightedCode(
-                    LIVE_CODE_TEXT.slice(
-                      0,
-                      Math.floor(codeProgress * LIVE_CODE_TEXT.length)
-                    )
-                  )}
-                  <span className="hero__fx-cur" />
-                </pre>
-              </div>
+
+                <motion.div
+                  className="hero__fx-res"
+                  style={{ opacity: fxResOpacity, y: fxResY }}
+                >
+                  <b>200 OK</b> · 12ms
+                  <br />
+                  {'{ "ok": true, "items": 5 }'}
+                </motion.div>
+              </motion.div>
 
               <motion.div
-                className="hero__fx-res"
-                style={{ opacity: fxResOpacity, y: fxResY }}
+                className="hero__about-card"
+                style={{ opacity: aboutOpacity, x: aboutX }}
               >
-                <b>200 OK</b> · 12ms
-                <br />
-                {'{ "ok": true, "items": 5 }'}
+                <span className="hero__about-kicker">01 / ABOUT</span>
+                <h2 className="hero__about-title">
+                  Full stack MERN developer, from Egypt.
+                </h2>
+                <p className="hero__about-desc">
+                  Third-year Computers &amp; Information student building real-world
+                  platforms, RESTful APIs, and scalable dashboards with MongoDB,
+                  Express, React, and Node.js.
+                </p>
               </motion.div>
-            </motion.div>
+            </div>
           )}
 
           {/* Layer 7: Stage Indicator */}
