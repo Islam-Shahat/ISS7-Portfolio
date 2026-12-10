@@ -192,19 +192,20 @@
 
   .proj {
     position: sticky;
-    top: calc(var(--nav-h, 72px) + 10px + var(--n, 0) * 8px);
+    top: calc(var(--nav-h, 72px) + 42px + var(--n, 0) * 8px);
     grid-template-columns: 1fr;
     min-height: auto;
-    max-height: calc(100svh - var(--nav-h, 72px) - 20px);
-    padding: 1.15rem 1.05rem;
-    border-radius: 22px;
-    margin-bottom: 1.2rem;
+    max-height: none;
+    padding: 1.2rem 1.05rem;
+    border-radius: 0 22px 22px 22px;
+    margin-top: 36px;
+    margin-bottom: 1.4rem;
     box-shadow: 0 25px 60px -20px rgba(0, 0, 0, 0.75);
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 0.45rem;
-    overflow: hidden;
+    gap: 0.65rem;
+    overflow: visible;
     transform-origin: 50% 0;
     transform: scale(var(--s, 1));
     filter: brightness(var(--b, 1));
@@ -217,8 +218,37 @@
     margin-bottom: 0.5rem;
     display: flex;
     justify-content: center;
-    max-height: 155px;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .mock--web.mock--has-image {
+    max-height: none;
     overflow: hidden;
+  }
+
+  .mock--has-image .mock__body--image {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    min-height: 175px;
+  }
+
+  .mock--has-image .mock__bar {
+    height: 30px;
+    padding-inline: 10px;
+    gap: 5px;
+  }
+
+  .mock--has-image .mock__bar span {
+    position: static;
+    transform: none;
+    margin-left: 6px;
+    font-size: 0.68rem;
+    max-width: 55%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .mock--phone {
@@ -293,7 +323,7 @@
     border-radius: 6px;
   }
 
-  .mock--web {
+  .mock--web:not(.mock--has-image) {
     max-height: 150px;
     overflow: hidden;
   }

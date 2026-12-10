@@ -246,8 +246,8 @@ export const AdminDashboard = () => {
         technologies: newProject.technologies.split(',').map(t => t.trim()).filter(Boolean),
         githubUrl: newProject.githubUrl,
         liveUrl: newProject.liveUrl,
-        coverImage: newProject.coverImage || 'assets/img/backend_api.webp',
-        image: newProject.coverImage || 'assets/img/backend_api.webp',
+        coverImage: newProject.coverImage || newProject.gallery?.[0] || 'assets/img/backend_api.webp',
+        image: newProject.coverImage || newProject.gallery?.[0] || 'assets/img/backend_api.webp',
         gallery: newProject.gallery || [],
         images: newProject.gallery || []
       };

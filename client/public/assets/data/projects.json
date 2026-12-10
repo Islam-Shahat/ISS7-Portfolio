@@ -1,31 +1,157 @@
 [
   {
-    "_id": "6b152deaaf3abdebf3ab69a2",
-    "title": "Aqario Luxe",
-    "category": "MERN Stack",
-    "description": "Developed a scalable real estate platform (Aqario Luxe) using the MERN stack with clean, maintainable architecture. Implemented a freemium model with secure payment integration for user transactions, structured MongoDB database design, and Git version control.",
-    "coverImage": "https://res.cloudinary.com/azk1xpfi/image/upload/v1794494876/portfolio/image/v6wmimhpmvogtbywkcty.jpg",
-    "image": "https://res.cloudinary.com/azk1xpfi/image/upload/v1794494876/portfolio/image/v6wmimhpmvogtbywkcty.jpg",
-    "gallery": [],
-    "images": [],
-    "date": "March 2026 – June 2026",
-    "subtitle": "Real Estate Management System",
+    "_id": "6b1af78cd961d6a77c14e171",
+    "title": "Khadra — Fresh & Organic Farm-to-Home Store",
+    "category": "Web App",
+    "description": "A web-based storefront for Khadra offering fresh and organic fruits and vegetables directly from farm to home, including a dedicated shopping cart (/cart) experience and deployment on Vercel.",
+    "coverImage": "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796929373/portfolio/image/y188ehztc3pgvsjpjt38.jpg",
+    "image": "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796929373/portfolio/image/y188ehztc3pgvsjpjt38.jpg",
+    "gallery": [
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796929373/portfolio/image/y188ehztc3pgvsjpjt38.jpg",
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796929383/portfolio/image/ubr0m4sgy2okwg2uebdo.jpg",
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796929389/portfolio/image/jquhfdhc5hwuqxdvdlre.png"
+    ],
+    "images": [
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796929373/portfolio/image/y188ehztc3pgvsjpjt38.jpg",
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796929383/portfolio/image/ubr0m4sgy2okwg2uebdo.jpg",
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796929389/portfolio/image/jquhfdhc5hwuqxdvdlre.png"
+    ],
+    "date": "2026",
+    "subtitle": "An e-commerce web store for fresh and organic farm-to-home fruits and vegetables with shopping cart flow.",
     "fullDescription": "",
-    "demo": "https://aqario-luxe.vercel.app/",
-    "github": "https://github.com/Islam-Shahat",
+    "demo": "https://khadra-farm.vercel.app/",
+    "github": "https://github.com/Islam-Shahat/Khadra",
     "technologies": [
       "React",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "JWT Auth"
+      "JavaScript",
+      "TypeScript",
+      "Tailwind CSS"
     ],
     "isFeatured": false,
     "status": "published",
-    "orderIndex": 1,
-    "createdAt": "2026-12-06T09:42:02.761Z",
-    "updatedAt": "2026-12-06T09:42:02.761Z",
+    "orderIndex": 0,
+    "createdAt": "2026-12-10T19:03:40.079Z",
+    "updatedAt": "2026-12-10T19:03:40.079Z",
     "__v": 0,
-    "id": "6b152deaaf3abdebf3ab69a2"
+    "id": "6b1af78cd961d6a77c14e171"
+  },
+  {
+    "_id": "6b1af4dd05f982f2a872ba16",
+    "title": "OBD-II Vehicle Diagnostics Desktop App",
+    "category": "Desktop App",
+    "description": "An offline-first desktop application built with Tauri v2, React, and TypeScript to connect with vehicle ECUs via ELM327 adapters. It reads and clears DTCs, monitors live sensor data (including O2 sensor readings), stores history locally in SQLite, exports PDF inspection reports, and supports GitHub auto-updates with signed remote config.",
+    "coverImage": "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796928703/portfolio/image/oylon3einn81c6gzdajx.png",
+    "image": "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796928703/portfolio/image/oylon3einn81c6gzdajx.png",
+    "gallery": [
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796928703/portfolio/image/oylon3einn81c6gzdajx.png",
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796928706/portfolio/image/dmwqy3gqlv2ciw9wtjtx.png",
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796928709/portfolio/image/ygw7uttektqj4ytcbifp.png",
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796928712/portfolio/image/ltt1k4xy1ooksl5yvwg5.png",
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796928714/portfolio/image/hvsnkfileyxnmzs5kbel.png"
+    ],
+    "images": [
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796928703/portfolio/image/oylon3einn81c6gzdajx.png",
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796928706/portfolio/image/dmwqy3gqlv2ciw9wtjtx.png",
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796928709/portfolio/image/ygw7uttektqj4ytcbifp.png",
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796928712/portfolio/image/ltt1k4xy1ooksl5yvwg5.png",
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796928714/portfolio/image/hvsnkfileyxnmzs5kbel.png"
+    ],
+    "date": "2026",
+    "subtitle": "Offline-first OBD-II diagnostic desktop app for reading DTCs, live sensor data, and PDF reports.",
+    "fullDescription": "",
+    "demo": "",
+    "github": "https://github.com/Islam-Shahat/Car_OBD",
+    "technologies": [
+      "Tauri v2",
+      "Rust",
+      "React",
+      "TypeScript",
+      "SQLite",
+      "Tailwind CSS",
+      "ELM327",
+      "OBD-II"
+    ],
+    "isFeatured": false,
+    "status": "published",
+    "orderIndex": 0,
+    "createdAt": "2026-12-10T18:52:13.365Z",
+    "updatedAt": "2026-12-10T18:52:13.365Z",
+    "__v": 0,
+    "id": "6b1af4dd05f982f2a872ba16"
+  },
+  {
+    "_id": "6b1aeff8c5a9cec008623eb2",
+    "title": "KeyFix – Arabic & English Keyboard Layout Fixer",
+    "category": "Desktop Application | Windows Utility",
+    "description": "KeyFix is a lightweight Windows desktop application designed to solve a common typing problem: accidentally writing Arabic text while the keyboard is set to English, or vice versa.\n\nInstead of deleting the incorrect text and typing everything again, KeyFix allows users to select the text and convert it instantly into the intended language using a global keyboard shortcut.",
+    "coverImage": "",
+    "image": "",
+    "gallery": [
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796927523/portfolio/image/maztgkrym3jaqskc7xj0.png",
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796927526/portfolio/image/qhjp9btrhjwos8bezyhd.png"
+    ],
+    "images": [
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796927523/portfolio/image/maztgkrym3jaqskc7xj0.png",
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796927526/portfolio/image/qhjp9btrhjwos8bezyhd.png"
+    ],
+    "date": "2026",
+    "subtitle": "A lightweight Windows application that instantly fixes incorrectly typed Arabic and English text with a single keyboard shortcut.",
+    "fullDescription": "",
+    "demo": "",
+    "github": "https://github.com/Islam-Shahat/KeyFix-Tray",
+    "technologies": [
+      "C#",
+      ".NET 8",
+      "Windows Forms (WinForms)",
+      "Windows API",
+      "Clipboard API",
+      "Global Hotkeys",
+      "Git",
+      "GitHub"
+    ],
+    "isFeatured": false,
+    "status": "published",
+    "orderIndex": 0,
+    "createdAt": "2026-12-10T18:31:20.323Z",
+    "updatedAt": "2026-12-10T18:32:13.037Z",
+    "__v": 0,
+    "id": "6b1aeff8c5a9cec008623eb2"
+  },
+  {
+    "_id": "6b1a6d5217da329f1db5a8ab",
+    "title": "Enactus",
+    "category": "MERN Stack",
+    "description": "A bilingual (Arabic RTL / English) platform for a volunteer student activity. The public site presents the activity (FAQ, Alumni, Contact, Terms, Login) with a dark/light theme. The internal dashboard manages committees, member tasks, attendance, bonus/penalty points, sponsors, and manually recorded payments, with role-based access for multiple admins.",
+    "coverImage": "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796893919/portfolio/image/t1kxpuzctupuawolx6i0.jpg",
+    "image": "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796893919/portfolio/image/t1kxpuzctupuawolx6i0.jpg",
+    "gallery": [
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796893953/portfolio/image/bvwuwmxt6kvsfb67cxzu.png",
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796925450/portfolio/image/halkw3mjccrlmv2dzau7.png"
+    ],
+    "images": [
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796893953/portfolio/image/bvwuwmxt6kvsfb67cxzu.png",
+      "https://res.cloudinary.com/hbvtxcvd/image/upload/v1796925450/portfolio/image/halkw3mjccrlmv2dzau7.png"
+    ],
+    "date": "2026",
+    "subtitle": "Student activity platform: a public website plus an internal management",
+    "fullDescription": "",
+    "demo": "https://enactus-qena.vercel.app",
+    "github": "https://github.com/Islam-Shahat/Enactus",
+    "technologies": [
+      "React",
+      "Vite",
+      "Supabase",
+      "PostgreSQL",
+      "JavaScript",
+      "CSS",
+      "Vercel"
+    ],
+    "isFeatured": false,
+    "status": "published",
+    "orderIndex": 0,
+    "createdAt": "2026-12-10T09:13:54.608Z",
+    "updatedAt": "2026-12-10T17:57:51.083Z",
+    "__v": 0,
+    "id": "6b1a6d5217da329f1db5a8ab"
   }
 ]

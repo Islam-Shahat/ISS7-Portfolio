@@ -1,285 +1,451 @@
-import React, { useEffect, useRef } from 'react';
-import { TechStrip } from './TechStrip';
-import { HeroNames } from './hero/HeroNames';
-import { HeroPortrait } from './hero/HeroPortrait';
-import { HeroPitch } from './hero/HeroPitch';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useMotionValueEvent,
+  useReducedMotion
+} from 'framer-motion';
 import { HeroLocation } from './hero/HeroLocation';
+import { TechStrip } from './TechStrip';
+
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
+const ROTATING_WORDS = ['APIs', 'dashboards', 'platforms', 'products'];
+
+const LIVE_CODE_TEXT =
+  'router.get("/projects", async (req, res) => {\n  const items = await Project.find();\n  res.json({ ok: true, items });\n});';
+
+const renderHighlightedCode = (snippet) => {
+  const tokens = snippet.split(/("[^"]*"?|\b(?:router|const|await|async)\b)/g);
+  return tokens.map((part, i) => {
+    if (!part) return null;
+    if (part.startsWith('"')) {
+      return (
+        <span key={i} className="hero__fx-str">
+          {part}
+        </span>
+      );
+    }
+    if (/^(router|const|await|async)$/.test(part)) {
+      return (
+        <span key={i} className="hero__fx-kw">
+          {part}
+        </span>
+      );
+    }
+    return <React.Fragment key={i}>{part}</React.Fragment>;
+  });
+};
+
+const MARQUEE_TECHS = [
+  { name: 'MongoDB', icon: '/assets/img/tech-color/mongodb.svg', badge: 'M', bg: '#13aa52', fg: '#ffffff' },
+  { name: 'Express', icon: '/assets/img/tech-color/express.svg', badge: 'EX', bg: '#222222', fg: '#ffffff' },
+  { name: 'React', icon: '/assets/img/tech-color/react.svg', badge: 'R', bg: '#61dafb', fg: '#070a2c' },
+  { name: 'Node.js', icon: '/assets/img/tech-color/nodedotjs.svg', badge: 'N', bg: '#339933', fg: '#ffffff' },
+  { name: 'JavaScript', icon: '/assets/img/tech-color/javascript.svg', badge: 'JS', bg: '#f7df1e', fg: '#070a2c' },
+  { name: 'TypeScript', icon: '/assets/img/tech-color/typescript.svg', badge: 'TS', bg: '#3178c6', fg: '#ffffff' },
+  { name: 'HTML5', icon: '/assets/img/tech-color/html5.svg', badge: '5', bg: '#e34f26', fg: '#ffffff' },
+  { name: 'CSS3', icon: '/assets/img/tech-color/css3.svg', badge: '3', bg: '#1572b6', fg: '#ffffff' },
+  { name: 'Git', icon: '/assets/img/tech-color/git.svg', badge: 'git', bg: '#f05032', fg: '#ffffff' },
+  { name: 'GitHub', icon: '/assets/img/tech-color/github.svg', badge: 'GH', bg: '#181717', fg: '#ffffff' },
+  { name: 'REST APIs', icon: null, badge: 'API', bg: '#3b5bff', fg: '#ffffff' }
+];
+
+const HERO_SOCIALS = [
+  { label: 'GitHub', href: 'https://github.com/Islam-Shahat' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/islam-shahat' },
+  { label: 'Instagram', href: 'https://www.instagram.com/islam___shahat?igsh=bzh0YWltbnBhMHBv' },
+  { label: 'Email', href: 'mailto:islam.shahat.net@gmail.com' }
+];
 
 export const HeroWorkstation = () => {
   const heroRef = useRef(null);
-  const glowRef = useRef(null);
-  const namesRef = useRef(null);
-  const photoRef = useRef(null);
-  const rollRef = useRef(null);
-  const sideWrapRef = useRef(null);
-  const sideInRef = useRef(null);
-  const rightWrapRef = useRef(null);
-  const rightInRef = useRef(null);
+  const line1Ref = useRef(null);
+  const line2Ref = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
 
+  const [wordIndex, setWordIndex] = useState(0);
+  const [activeStage, setActiveStage] = useState(1);
+  const [codeProgress, setCodeProgress] = useState(0);
+  const [metrics, setMetrics] = useState({
+    vw: 1440,
+    w1: 600,
+    h1: 220,
+    top1: 80,
+    w2: 720,
+    h2: 180,
+    top2: 300,
+    targetLeft: 58
+  });
+
+  // Measure name lines and target navbar logo position on mount, resize, and font load
   useEffect(() => {
-    const gsap = window.gsap;
-    const ScrollTrigger = window.ScrollTrigger;
-    const heroEl = heroRef.current;
-    if (!heroEl) return;
+    const measure = () => {
+      const vw = window.innerWidth;
+      const el1 = line1Ref.current;
+      const el2 = line2Ref.current;
+      if (!el1 || !el2) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isMobile = window.innerWidth <= 860;
+      const navLogo = document.querySelector('.nav__logo');
+      const targetLeft = navLogo ? navLogo.getBoundingClientRect().left : vw * 0.04;
 
-    // Fallback if GSAP is unavailable or reduced motion is preferred
-    if (!gsap || prefersReducedMotion) {
-      if (namesRef.current) namesRef.current.style.opacity = '1';
-      if (sideInRef.current) sideInRef.current.style.opacity = '1';
-      if (rightInRef.current) rightInRef.current.style.opacity = '1';
-      return;
-    }
-
-    if (ScrollTrigger) {
-      gsap.registerPlugin(ScrollTrigger);
-    }
-
-    const mm = gsap.matchMedia();
-    const ctx = gsap.context(() => {
-      // 1. Initial State
-      gsap.set('.hero-ref__names', { opacity: 1 });
-      gsap.set(photoRef.current, { clearProps: 'transform' });
-
-      // 2. Intro Entrance Timeline
-      const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-
-      const navChildren = document.querySelectorAll('.nav > *');
-      if (navChildren.length) {
-        tl.from(
-          navChildren,
-          { y: -20, opacity: 0, duration: 0.9, stagger: 0.08, clearProps: 'transform,opacity' },
-          0
-        );
-      }
-
-      // First name rises from below
-      tl.fromTo(
-        '.hero-ref__n1 .hero-ref__ch',
-        { yPercent: 115, rotate: 8 },
-        { yPercent: 0, rotate: 0, duration: 1.3, stagger: 0.07, clearProps: 'transform' },
-        0.1
-      )
-        // Last name drops from above
-        .fromTo(
-          '.hero-ref__n2 .hero-ref__ch',
-          { yPercent: -115, rotate: -8 },
-          { yPercent: 0, rotate: 0, duration: 1.3, stagger: 0.07, clearProps: 'transform' },
-          0.35
-        )
-        // Smooth non-blocking photo settle without clip-path hiding to maintain instant LCP
-        .fromTo(
-          '.hero-ref__photo .hero-ref__me',
-          { yPercent: 3 },
-          { yPercent: 0, duration: 0.8, ease: 'power2.out', clearProps: 'transform' },
-          0.2
-        )
-        // Left & Right inner blocks slide and fade in cleanly
-        .fromTo(
-          [sideInRef.current, rightInRef.current].filter(Boolean),
-          { y: 32, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1.0, stagger: 0.1, clearProps: 'all' },
-          0.65
-        );
-
-      // 4. Rotating words inside masked line (1.7s swap, 0.85s power4.inOut)
-      const rollInner = rollRef.current;
-      if (rollInner) {
-        const wordCount = rollInner.children.length;
-        if (wordCount > 1) {
-          const rollTl = gsap.timeline({ repeat: -1, delay: 2.2 });
-          for (let i = 1; i < wordCount; i++) {
-            rollTl.to(
-              rollInner,
-              { yPercent: (-100 / wordCount) * i, duration: 0.85, ease: 'power4.inOut' },
-              '+=1.7'
-            );
-          }
-          rollTl.set(rollInner, { yPercent: 0 });
-        }
-      }
-
-      // 5. Desktop-Only Media Queries using gsap.matchMedia()
-      mm.add('(min-width: 861px) and (pointer: fine)', () => {
-        // Desktop Scroll Scene
-        if (ScrollTrigger) {
-          const stMain = { trigger: heroEl, start: 'top top', end: 'bottom top', scrub: 0.6 };
-          gsap.to('.hero-ref__n1', { xPercent: -12, yPercent: -10, scrollTrigger: stMain, ease: 'none' });
-          gsap.to('.hero-ref__n2', { xPercent: 12, yPercent: 8, scrollTrigger: stMain, ease: 'none' });
-          gsap.to(photoRef.current, { yPercent: 10, scale: 1.08, transformOrigin: '50% 100%', scrollTrigger: stMain, ease: 'none' });
-
-          gsap.to([sideWrapRef.current, rightWrapRef.current].filter(Boolean), {
-            opacity: 0,
-            y: -45,
-            immediateRender: false,
-            scrollTrigger: { trigger: heroEl, start: 'top top', end: '55% top', scrub: 0.6 },
-            ease: 'none'
-          });
-        }
-
-        // Desktop Mouse Parallax Depth & Dynamic Light Direction
-        const lightX = gsap.quickTo(photoRef.current, '--mouse-light-x', { duration: 0.8, ease: 'power2.out' });
-
-        const layers = [
-          { el: '.hero-ref__n1', d: 0.03 },
-          { el: '.hero-ref__n2', d: -0.05 },
-          { el: photoRef.current, d: 0.014 }
-        ].map((item) => ({
-          x: gsap.quickTo(item.el, 'x', { duration: 1, ease: 'power3' }),
-          y: gsap.quickTo(item.el, 'y', { duration: 1, ease: 'power3' }),
-          d: item.d
-        }));
-
-        const onMouseMove = (e) => {
-          const cx = e.clientX - window.innerWidth / 2;
-          const cy = e.clientY - window.innerHeight / 2;
-          layers.forEach((layer) => {
-            layer.x(cx * layer.d);
-            layer.y(cy * layer.d * 0.6);
-          });
-          const normX = cx / (window.innerWidth / 2);
-          lightX(`${(normX * 10).toFixed(1)}px`);
-        };
-        const onMouseLeave = () => {
-          layers.forEach((layer) => {
-            layer.x(0);
-            layer.y(0);
-          });
-          lightX('0px');
-        };
-        heroEl.addEventListener('mousemove', onMouseMove);
-        heroEl.addEventListener('mouseleave', onMouseLeave);
-        window.addEventListener('blur', onMouseLeave);
-
-        // Soft Follower Glow
-        const glowEl = glowRef.current;
-        let onGlowMove = null;
-        if (glowEl) {
-          glowEl.style.display = 'block';
-          gsap.set(glowEl, { x: window.innerWidth / 2, y: window.innerHeight / 2 });
-          const gx = gsap.quickTo(glowEl, 'x', { duration: 0.8, ease: 'power3' });
-          const gy = gsap.quickTo(glowEl, 'y', { duration: 0.8, ease: 'power3' });
-
-          onGlowMove = (e) => {
-            const rect = heroEl.getBoundingClientRect();
-            gx(e.clientX - rect.left);
-            gy(e.clientY - rect.top);
-          };
-          heroEl.addEventListener('mousemove', onGlowMove);
-        }
-
-        // Magnetic Buttons
-        const magBtns = heroEl.querySelectorAll('.mag');
-        const btnCleanups = [];
-        magBtns.forEach((btn) => {
-          const mx = gsap.quickTo(btn, 'x', { duration: 0.6, ease: 'elastic.out(1, 0.5)' });
-          const my = gsap.quickTo(btn, 'y', { duration: 0.6, ease: 'elastic.out(1, 0.5)' });
-
-          const onBtnMove = (e) => {
-            const b = btn.getBoundingClientRect();
-            mx((e.clientX - b.left - b.width / 2) * 0.35);
-            my((e.clientY - b.top - b.height / 2) * 0.35);
-          };
-          const onBtnLeave = () => {
-            mx(0);
-            my(0);
-          };
-
-          btn.addEventListener('mousemove', onBtnMove);
-          btn.addEventListener('mouseleave', onBtnLeave);
-          btnCleanups.push(() => {
-            btn.removeEventListener('mousemove', onBtnMove);
-            btn.removeEventListener('mouseleave', onBtnLeave);
-          });
-        });
-
-        return () => {
-          heroEl.removeEventListener('mousemove', onMouseMove);
-          heroEl.removeEventListener('mouseleave', onMouseLeave);
-          window.removeEventListener('blur', onMouseLeave);
-          if (onGlowMove) heroEl.removeEventListener('mousemove', onGlowMove);
-          btnCleanups.forEach(fn => fn());
-          gsap.set(['.hero-ref__n1', '.hero-ref__n2', photoRef.current], {
-            clearProps: 'x,y,xPercent,yPercent,transform'
-          });
-          if (photoRef.current) {
-            photoRef.current.style.removeProperty('--mouse-light-x');
-          }
-          if (glowEl) glowEl.style.display = 'none';
-        };
+      setMetrics({
+        vw,
+        w1: el1.offsetWidth || 600,
+        h1: el1.offsetHeight || 220,
+        top1: el1.offsetTop || 80,
+        w2: el2.offsetWidth || 720,
+        h2: el2.offsetHeight || 180,
+        top2: el2.offsetTop || 300,
+        targetLeft
       });
-
-      // Mobile Mode: ensure zero horizontal offset & static lighting
-      mm.add('(max-width: 860px)', () => {
-        gsap.set(['.hero-ref__n1', '.hero-ref__n2', photoRef.current], {
-          clearProps: 'x,y,xPercent,yPercent,transform'
-        });
-        if (photoRef.current) {
-          photoRef.current.style.setProperty('--mouse-light-x', '0px');
-        }
-        if (glowRef.current) glowRef.current.style.display = 'none';
-      });
-    }, heroRef);
-
-    const safetyTimer = setTimeout(() => {
-      if (sideInRef.current) sideInRef.current.style.opacity = '1';
-      if (rightInRef.current) rightInRef.current.style.opacity = '1';
-      if (sideWrapRef.current && window.scrollY < 50) sideWrapRef.current.style.opacity = '1';
-      if (rightWrapRef.current && window.scrollY < 50) rightWrapRef.current.style.opacity = '1';
-    }, 3500);
-
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(() => {
-        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
-      });
-    }
-
-    const onResize = () => {
-      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
-      if (photoRef.current) {
-        gsap.set(photoRef.current, { clearProps: 'x,xPercent' });
-      }
     };
 
-    window.addEventListener('resize', onResize);
-    window.addEventListener('orientationchange', onResize);
-
-    return () => {
-      clearTimeout(safetyTimer);
-      window.removeEventListener('resize', onResize);
-      window.removeEventListener('orientationchange', onResize);
-      mm.revert();
-      ctx.revert();
-    };
+    measure();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(measure).catch(() => {});
+    }
+    window.addEventListener('resize', measure, { passive: true });
+    return () => window.removeEventListener('resize', measure);
   }, []);
 
-  const firstLetters = 'Islam'.split('');
-  const lastLetters = 'El-Shahat'.split('');
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end end']
+  });
+
+  // Helper stage curves
+  // a = clamp(p / 0.4) for stage 1
+  // b = clamp((p - 0.62) / 0.3) for stage 3
+  const line1Transform = useTransform(scrollYProgress, (p) => {
+    if (prefersReducedMotion) return `translate3d(${-metrics.w1 / 2}px, 0px, 0) scale(1)`;
+    const a = clamp01(p / 0.4);
+    const b = clamp01((p - 0.62) / 0.3);
+
+    const startX = -metrics.w1 / 2 - a * metrics.vw * 0.14;
+    const startY = 0;
+    const startS = 1;
+
+    const targetS = 24 / Math.max(metrics.h1, 1);
+    const targetX = metrics.targetLeft - metrics.vw * 0.5;
+    const targetY = 15 - metrics.top1;
+
+    const x = startX + (targetX - startX) * b;
+    const y = startY + (targetY - startY) * b;
+    const s = startS + (targetS - startS) * b;
+    return `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
+  });
+
+  const line2Transform = useTransform(scrollYProgress, (p) => {
+    if (prefersReducedMotion) return `translate3d(${-metrics.w2 / 2}px, 0px, 0) scale(1)`;
+    const a = clamp01(p / 0.4);
+    const b = clamp01((p - 0.62) / 0.3);
+
+    const startX = -metrics.w2 / 2 + a * metrics.vw * 0.14;
+    const startY = 0;
+    const startS = 1;
+
+    const targetS = 15 / Math.max(metrics.h2, 1);
+    const targetX = metrics.targetLeft - metrics.vw * 0.5;
+    const targetY = 41 - metrics.top2;
+
+    const x = startX + (targetX - startX) * b;
+    const y = startY + (targetY - startY) * b;
+    const s = startS + (targetS - startS) * b;
+    return `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${s.toFixed(4)})`;
+  });
+
+  // EL-SHAHAT outline-to-fill progress (p from 0.05 to 0.4)
+  const line2FillOpacity = useTransform(scrollYProgress, [0.05, 0.4], [0, 1]);
+
+  // Photo: stage 1 scale 1 -> 1.06; stage 3 translateX 0 -> +24vw and scale up another 14%
+  const photoTransform = useTransform(scrollYProgress, (p) => {
+    if (prefersReducedMotion) return 'translate3d(-50%, 0, 0) scale(1)';
+    const a = clamp01(p / 0.4);
+    const b = clamp01((p - 0.62) / 0.3);
+    const s = 1 + a * 0.06 + b * 0.14;
+    const tx = b * 24;
+    return `translate3d(calc(-50% + ${tx.toFixed(2)}vw), 0, 0) scale(${s.toFixed(4)})`;
+  });
+
+  // Left text block & right info column fade out + slide left by 60px between p 0.62 and 0.77
+  const stageOutOpacity = useTransform(scrollYProgress, [0.62, 0.77], [1, 0]);
+  const stageOutX = useTransform(scrollYProgress, [0.62, 0.77], [0, -60]);
+
+  // About glass card enters between p 0.66 and 0.9
+  const aboutOpacity = useTransform(scrollYProgress, [0.66, 0.9], [0, 1]);
+  const aboutX = useTransform(scrollYProgress, [0.66, 0.9], ['-120%', '0%']);
+
+  // Stage 3 Live Code window fades in at p 0.64 -> 0.72, response appears at 0.92 -> 0.99
+  const fxOpacity = useTransform(scrollYProgress, [0.64, 0.72], [0, 1]);
+  const fxResOpacity = useTransform(scrollYProgress, [0.92, 0.99], [0, 1]);
+  const fxResY = useTransform(scrollYProgress, [0.92, 0.99], [14, 0]);
+
+  // Marquee subtle fade out in stage 3
+  const marqueeOpacity = useTransform(scrollYProgress, [0.62, 0.85], [1, 0.2]);
+
+  // Sync rotating word, stage indicator, and navbar logo handoff
+  useMotionValueEvent(scrollYProgress, 'change', (p) => {
+    if (prefersReducedMotion) return;
+
+    const nextWord = Math.min(3, Math.floor(clamp01((p - 0.15) / 0.5) * 4));
+    setWordIndex((prev) => (prev !== nextWord ? nextWord : prev));
+
+    const nextStage = p < 0.35 ? 1 : p < 0.62 ? 2 : 3;
+    setActiveStage((prev) => (prev !== nextStage ? nextStage : prev));
+
+    const nextCodeProgress = clamp01((p - 0.64) / 0.34);
+    setCodeProgress(nextCodeProgress);
+
+    const navLogo = document.querySelector('.nav__logo');
+    const heroEl = heroRef.current;
+    if (navLogo && heroEl) {
+      const rect = heroEl.getBoundingClientRect();
+      const isStillPinned = rect.bottom > window.innerHeight + 2;
+      const shouldHideNavLogo = p >= 0.03 && isStillPinned;
+      navLogo.style.opacity = shouldHideNavLogo ? '0' : '1';
+      navLogo.style.pointerEvents = shouldHideNavLogo ? 'none' : 'auto';
+    }
+  });
+
+  // Ensure navbar logo is restored when unmounted or reduced motion is enabled
+  useEffect(() => {
+    const syncOnScrollEnd = () => {
+      const navLogo = document.querySelector('.nav__logo');
+      const heroEl = heroRef.current;
+      if (!navLogo || !heroEl) return;
+      if (prefersReducedMotion) {
+        navLogo.style.opacity = '1';
+        navLogo.style.pointerEvents = 'auto';
+        return;
+      }
+      const rect = heroEl.getBoundingClientRect();
+      if (rect.bottom <= window.innerHeight + 2 || window.scrollY <= 10) {
+        navLogo.style.opacity = '1';
+        navLogo.style.pointerEvents = 'auto';
+      }
+    };
+
+    window.addEventListener('scroll', syncOnScrollEnd, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', syncOnScrollEnd);
+      const navLogo = document.querySelector('.nav__logo');
+      if (navLogo) {
+        navLogo.style.opacity = '1';
+        navLogo.style.pointerEvents = 'auto';
+      }
+    };
+  }, [prefersReducedMotion]);
 
   return (
-    <section className="hero-ref" id="home" ref={heroRef} aria-label="Introduction">
-      <div className="hero-ref__glow" ref={glowRef} aria-hidden="true"></div>
+    <>
+      <section
+        id="home"
+        ref={heroRef}
+        className={`hero hero--pinned ${prefersReducedMotion ? 'is-reduced' : ''}`}
+      >
+        <div className="hero__stage">
+          {/* Background radial glow */}
+          <div className="hero__bg-glow" aria-hidden="true" />
 
-      <HeroNames ref={namesRef} firstLetters={firstLetters} lastLetters={lastLetters} />
+          {/* Layer 1-2: Giant Name Typography (One real <h1> for accessibility) */}
+          <h1 className="hero__names" aria-label="Islam El-Shahat">
+            <span className="sr-only">Islam El-Shahat</span>
+            <motion.span
+              ref={line1Ref}
+              aria-hidden="true"
+              className="hero__name-line hero__name-line--first"
+              style={{ transform: line1Transform }}
+            >
+              ISLAM
+            </motion.span>
+            <motion.span
+              ref={line2Ref}
+              aria-hidden="true"
+              className="hero__name-line hero__name-line--second"
+              style={{ transform: line2Transform }}
+            >
+              <span className="hero__name-stroke">EL-SHAHAT</span>
+              <motion.span
+                className="hero__name-fill"
+                style={{ opacity: prefersReducedMotion ? 1 : line2FillOpacity }}
+              >
+                EL-SHAHAT
+              </motion.span>
+            </motion.span>
+          </h1>
 
-      <HeroPortrait ref={photoRef} />
+          {/* Layer 3: Cut-out Portrait (IN FRONT of name text) */}
+          <motion.div
+            className="hero__photo-wrap"
+            style={{ transform: photoTransform }}
+          >
+            <img
+              src="/me-cutout.webp"
+              alt="Islam El-Shahat — Full-Stack MERN Developer"
+              width={1632}
+              height={1932}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              className="hero__photo"
+            />
+          </motion.div>
 
-      <div className="hero-ref__container">
-        <div className="hero-ref__side-wrap" ref={sideWrapRef}>
-          <HeroPitch ref={sideInRef} rollRef={rollRef} />
+          {/* Layer 4: Original Tilted TechStrip */}
+          <motion.div
+            className="hero-ref__strip-wrap"
+            style={{ opacity: prefersReducedMotion ? 1 : marqueeOpacity }}
+          >
+            <TechStrip />
+          </motion.div>
+
+          {/* Layer 5: Lower-left Status, Craft Headline & CTAs */}
+          <motion.div
+            className="hero__left"
+            style={
+              prefersReducedMotion
+                ? undefined
+                : { opacity: stageOutOpacity, x: stageOutX }
+            }
+          >
+            <div className="hero__status">
+              <span className="hero__status-dot" aria-hidden="true" />
+              <span>Open to work &amp; freelance</span>
+            </div>
+
+            <div className="hero__craft">
+              <span>I build </span>
+              <span className="hero__craft-window" aria-live="polite">
+                <span
+                  className="hero__craft-stack"
+                  style={{
+                    transform: `translateY(-${wordIndex * 1.05}em)`
+                  }}
+                >
+                  {ROTATING_WORDS.map((word) => (
+                    <span key={word} className="hero__craft-word">
+                      {word}
+                    </span>
+                  ))}
+                </span>
+              </span>
+              <span> that last.</span>
+            </div>
+
+            <div className="hero__ctas">
+              <a href="#projects" className="hero__btn hero__btn--primary">
+                See my work
+              </a>
+              <a
+                href="/assets/pdf/EslamCV.pdf"
+                download="Islam_El-Shahat_CV.pdf"
+                className="hero__btn hero__btn--secondary"
+              >
+                Download CV
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Layer 5: Right Info Column (Original HeroLocation + SocialLinks) */}
+          <motion.aside
+            className="hero__right"
+            aria-label="Location and social links"
+            style={
+              prefersReducedMotion
+                ? undefined
+                : { opacity: stageOutOpacity, x: stageOutX }
+            }
+          >
+            <HeroLocation />
+          </motion.aside>
+
+          {/* Layer 6: Stage 3 About Glass Card */}
+          {!prefersReducedMotion && (
+            <motion.div
+              className="hero__about-card"
+              style={{ opacity: aboutOpacity, x: aboutX }}
+            >
+              <span className="hero__about-kicker">01 / ABOUT</span>
+              <h2 className="hero__about-title">
+                Full stack MERN developer, from Egypt.
+              </h2>
+              <p className="hero__about-desc">
+                Third-year Computers &amp; Information student building real-world
+                platforms, RESTful APIs, and scalable dashboards with MongoDB,
+                Express, React, and Node.js.
+              </p>
+            </motion.div>
+          )}
+
+          {/* Layer 5: Stage 3 Live Code Window */}
+          {!prefersReducedMotion && (
+            <motion.div
+              className="hero__fx"
+              aria-hidden="true"
+              style={{ opacity: fxOpacity }}
+            >
+              <div className="hero__fx-win">
+                <div className="hero__fx-dots">
+                  <i></i><i></i><i></i>
+                  <span>routes/projects.js</span>
+                </div>
+                <pre className="hero__fx-pre">
+                  {renderHighlightedCode(
+                    LIVE_CODE_TEXT.slice(
+                      0,
+                      Math.floor(codeProgress * LIVE_CODE_TEXT.length)
+                    )
+                  )}
+                  <span className="hero__fx-cur" />
+                </pre>
+              </div>
+
+              <motion.div
+                className="hero__fx-res"
+                style={{ opacity: fxResOpacity, y: fxResY }}
+              >
+                <b>200 OK</b> · 12ms
+                <br />
+                {'{ "ok": true, "items": 5 }'}
+              </motion.div>
+            </motion.div>
+          )}
+
+          {/* Layer 7: Stage Indicator */}
+          {!prefersReducedMotion && (
+            <div className="hero__stages" aria-hidden="true">
+              <span className={activeStage === 1 ? 'is-active' : ''}>
+                01 name
+              </span>
+              <span className={activeStage === 2 ? 'is-active' : ''}>
+                02 craft
+              </span>
+              <span className={activeStage === 3 ? 'is-active' : ''}>
+                03 story
+              </span>
+            </div>
+          )}
         </div>
+      </section>
 
-        <div className="hero-ref__right-wrap" ref={rightWrapRef}>
-          <HeroLocation ref={rightInRef} />
+      {/* Reduced-motion fallback: static about card right below hero */}
+      {prefersReducedMotion && (
+        <div className="hero__reduced-about">
+          <div className="hero__about-card hero__about-card--static">
+            <span className="hero__about-kicker">01 / ABOUT</span>
+            <h2 className="hero__about-title">
+              Full stack MERN developer, from Egypt.
+            </h2>
+            <p className="hero__about-desc">
+              Third-year Computers &amp; Information student building real-world
+              platforms, RESTful APIs, and scalable dashboards with MongoDB,
+              Express, React, and Node.js.
+            </p>
+          </div>
         </div>
-      </div>
-
-      {/* Tilted Moving Tech Strip */}
-      <div className="hero-ref__strip-wrap">
-        <TechStrip />
-      </div>
-    </section>
+      )}
+    </>
   );
 };

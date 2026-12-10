@@ -3,6 +3,107 @@ import { initialProjects } from '../../data/initialData';
 import { projectApi } from '../../api/client';
 import { IconGithub, IconArrowUR } from '../../assets/icons';
 
+const formatImgUrl = (url) => {
+  if (!url) return '';
+  return !url.startsWith('http') && !url.startsWith('/') ? `/${url}` : url;
+};
+
+const ProjectImageMock = ({ images, title, liveUrl }) => {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const total = images.length;
+
+  useEffect(() => {
+    setActiveIdx(0);
+  }, [total]);
+
+  useEffect(() => {
+    if (total <= 1 || isPaused) return;
+    const timer = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % total);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [total, isPaused]);
+
+  const goPrev = (e) => {
+    e.stopPropagation();
+    setActiveIdx((prev) => (prev - 1 + total) % total);
+  };
+
+  const goNext = (e) => {
+    e.stopPropagation();
+    setActiveIdx((prev) => (prev + 1) % total);
+  };
+
+  return (
+    <div
+      className="mock mock--web mock--has-image"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      <div className="mock__bar">
+        <i></i><i></i><i></i>
+        <span>
+          {liveUrl
+            ? liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
+            : `${title.toLowerCase().replace(/[^a-z0-9]/g, '')}.app`}
+        </span>
+        {total > 1 && (
+          <em className="mock__counter">{activeIdx + 1} / {total}</em>
+        )}
+      </div>
+      <div className="mock__body mock__body--image">
+        {images.map((src, idx) => (
+          <img
+            key={`${src}-${idx}`}
+            src={src}
+            alt={`${title} screenshot ${idx + 1}`}
+            className={`mock__project-img ${idx === activeIdx ? 'is-active' : ''}`}
+            loading="lazy"
+          />
+        ))}
+
+        {total > 1 && (
+          <>
+            <button
+              type="button"
+              className="mock__nav mock__nav--prev"
+              onClick={goPrev}
+              aria-label="Previous screenshot"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              className="mock__nav mock__nav--next"
+              onClick={goNext}
+              aria-label="Next screenshot"
+            >
+              ›
+            </button>
+            <div className="mock__dots" role="tablist" aria-label="Project screenshots">
+              {images.map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === activeIdx}
+                  aria-label={`Screenshot ${idx + 1}`}
+                  className={`mock__dot ${idx === activeIdx ? 'is-active' : ''}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveIdx(idx);
+                  }}
+                />
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+};
+
 export const ProjectsSection = () => {
   const [projects, setProjects] = useState(initialProjects);
   const stackRef = useRef(null);
@@ -14,8 +115,17 @@ export const ProjectsSection = () => {
       .then((res) => {
         if (res.data?.success && Array.isArray(res.data?.data) && res.data.data.length > 0) {
           const dbProjects = res.data.data.map((p, idx) => {
-            const imgUrl = p.coverImage || p.image || '';
-            const formattedImg = imgUrl && !imgUrl.startsWith('http') && !imgUrl.startsWith('/') ? `/${imgUrl}` : imgUrl;
+            const rawCover = p.coverImage || p.image || '';
+            const formattedImg = formatImgUrl(rawCover);
+            const rawGallery = Array.isArray(p.gallery) ? p.gallery : (Array.isArray(p.images) ? p.images : []);
+            const allImages = [];
+            const seenImgs = new Set();
+            [formattedImg, ...rawGallery.map(formatImgUrl)].forEach((u) => {
+              if (u && !seenImgs.has(u)) {
+                seenImgs.add(u);
+                allImages.push(u);
+              }
+            });
             return {
               _id: p._id || p.id,
               no: `0${idx + 1}`,
@@ -29,7 +139,8 @@ export const ProjectsSection = () => {
                 : (typeof p.technologies === 'string' ? p.technologies.split(/[\s,]+/).filter(Boolean) : (p.tags || ['React', 'Node.js', 'MongoDB'])),
               codeUrl: p.githubUrl || p.github || 'https://github.com/Islam-Shahat',
               liveUrl: p.liveUrl || p.demo || '',
-              coverImage: formattedImg,
+              coverImage: allImages[0] || formattedImg,
+              images: allImages,
               mockType: p.mockType || (idx === 0 ? 'web' : idx === 1 ? 'phone' : 'term')
             };
           });
@@ -141,9 +252,16 @@ export const ProjectsSection = () => {
         {projects.map((proj, i) => (
           <article
             key={proj._id || i}
-            className="proj"
+            className="proj proj--folder"
             style={{ '--accent': proj.accent || '205 100% 62%', '--n': i }}
           >
+            <div className="proj__folder-tab" aria-hidden="true">
+              <span className="proj__tab-dot" />
+              <span className="proj__tab-no">{proj.no || `0${i + 1}`}</span>
+              <span className="proj__tab-sep">/</span>
+              <span className="proj__tab-type">{proj.type}</span>
+            </div>
+            <div className="proj__folder-sheet" aria-hidden="true" />
             <div className="proj__spot" aria-hidden="true"></div>
             <div className="proj__info">
               <div className="proj__meta">
@@ -187,25 +305,12 @@ export const ProjectsSection = () => {
             </div>
 
             <div className="proj__shot">
-              {proj.coverImage ? (
-                <div className="mock mock--web mock--has-image">
-                  <div className="mock__bar">
-                    <i></i><i></i><i></i>
-                    <span>
-                      {proj.liveUrl
-                        ? proj.liveUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
-                        : `${proj.title.toLowerCase().replace(/[^a-z0-9]/g, '')}.app`}
-                    </span>
-                  </div>
-                  <div className="mock__body mock__body--image">
-                    <img
-                      src={proj.coverImage}
-                      alt={proj.title}
-                      className="mock__project-img"
-                      loading="lazy"
-                    />
-                  </div>
-                </div>
+              {(proj.images && proj.images.length > 0) || proj.coverImage ? (
+                <ProjectImageMock
+                  images={proj.images && proj.images.length > 0 ? proj.images : [proj.coverImage]}
+                  title={proj.title}
+                  liveUrl={proj.liveUrl}
+                />
               ) : proj.mockType === 'web' ? (
                 <div className="mock mock--web">
                   <div className="mock__bar">

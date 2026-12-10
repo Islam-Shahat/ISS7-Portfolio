@@ -54,10 +54,12 @@ export const SkillsTab = ({
   };
 
   const getCategoryLabel = (cat) => {
-    switch (cat) {
+    switch ((cat || '').toLowerCase()) {
       case 'frontend': return 'واجهات أمامية (Frontend)';
       case 'backend': return 'خوادم وقواعد بيانات (Backend)';
-      case 'tools': return 'أدوات ونظم (Tools & CS)';
+      case 'foundations': return 'علوم الحاسب والأساسيات (CS & Core)';
+      case 'workflow':
+      case 'tools': return 'أدوات العمل والنشر (Workflow & Tools)';
       default: return cat;
     }
   };
@@ -119,7 +121,8 @@ export const SkillsTab = ({
               >
                 <option value="frontend">واجهات أمامية (Frontend)</option>
                 <option value="backend">خوادم وباك إند (Backend)</option>
-                <option value="tools">أدوات وهندسة حاسوب (Tools &amp; CS)</option>
+                <option value="foundations">علوم الحاسب والأساسيات (CS &amp; Core)</option>
+                <option value="workflow">أدوات العمل والنشر (Workflow &amp; Tools)</option>
               </select>
             </div>
 

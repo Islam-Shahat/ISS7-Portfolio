@@ -188,7 +188,7 @@ const handleCreateProject = async (req, res) => {
       try { parsedGallery = JSON.parse(rawImages); } catch { parsedGallery = rawImages.split(',').map(s => s.trim()).filter(Boolean); }
     }
 
-    const mainCover = coverImage || image || 'assets/img/backend_api.webp';
+    const mainCover = coverImage || image || parsedGallery[0] || 'assets/img/backend_api.webp';
 
     const projectLiveUrl = demo || req.body.liveUrl || '';
     const projectGithubUrl = github || req.body.githubUrl || '';

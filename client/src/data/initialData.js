@@ -108,7 +108,9 @@ export const initialBentoSkills = {
     skills: [
       { name: 'React', core: true },
       { name: 'TypeScript', core: true },
-      { name: 'JavaScript', core: false },
+      { name: 'JavaScript', core: true },
+      { name: 'Tailwind CSS', core: true },
+      { name: 'Next.js', core: false },
       { name: 'HTML5', core: false },
       { name: 'CSS3', core: false },
       { name: 'Bootstrap', core: false },
@@ -122,28 +124,36 @@ export const initialBentoSkills = {
       { name: 'Node.js', core: true },
       { name: 'Express.js', core: true },
       { name: 'MongoDB', core: true },
-      { name: 'REST APIs', core: false },
+      { name: 'Mongoose', core: false },
+      { name: 'REST APIs', core: true },
       { name: 'JWT Auth', core: false },
-      { name: 'RBAC', core: false }
+      { name: 'RBAC', core: false },
+      { name: 'Socket.io', core: false }
     ]
   },
   foundations: {
-    title: 'CS foundations',
+    title: 'CS & Tools',
     icon: 'cap',
     skills: [
-      { name: 'Data Structures', core: false },
+      { name: 'Data Structures', core: true },
+      { name: 'Algorithms', core: true },
       { name: 'OOP', core: false },
       { name: 'C++', core: false },
-      { name: 'Python', core: false }
+      { name: 'Python', core: false },
+      { name: 'SQL', core: false },
+      { name: 'Problem Solving', core: false }
     ]
   },
   workflow: {
     title: 'Workflow',
     icon: 'shield',
     skills: [
-      { name: 'Git & GitHub', core: false },
+      { name: 'Git & GitHub', core: true },
       { name: 'Postman', core: false },
-      { name: 'Cloudinary', core: false }
+      { name: 'Cloudinary', core: false },
+      { name: 'Docker', core: false },
+      { name: 'Vercel', core: false },
+      { name: 'CI/CD', core: false }
     ]
   }
 };

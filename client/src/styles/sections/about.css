@@ -67,16 +67,19 @@
 
 .word {
   color: var(--dim);
-  transition: color 0.45s var(--ease);
+  opacity: 0.22;
+  transition: color 0.45s var(--ease), opacity 0.45s var(--ease);
 }
 
 .word.is-lit {
   color: var(--ink);
+  opacity: 1;
 }
 
 .no-js .word,
 .no-motion .word {
   color: var(--ink);
+  opacity: 1;
 }
 
 .no-motion .intro {

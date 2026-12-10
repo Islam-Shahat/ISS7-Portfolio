@@ -639,6 +639,13 @@
   color: var(--mut);
 }
 
+.xs__item .tags li {
+  background: hsl(var(--a) / 0.12);
+  border-color: hsl(var(--a) / 0.36);
+  color: var(--ink);
+  font-weight: 500;
+}
+
 .xs__more {
   margin-top: clamp(1.8rem, 3.5vw, 2.8rem);
 }

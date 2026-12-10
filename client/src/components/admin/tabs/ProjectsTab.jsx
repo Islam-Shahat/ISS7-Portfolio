@@ -177,14 +177,14 @@ export const ProjectsTab = ({
             label="صورة غلاف المشروع الرئيسية (Cover Image)"
             section="projects"
             value={newProject.coverImage}
-            onChange={(url) => setNewProject({ ...newProject, coverImage: url })}
+            onChange={(url) => setNewProject((prev) => ({ ...prev, coverImage: url }))}
           />
 
           {/* Multiple Gallery Images Upload with Cloudinary */}
           <MultiImageUploader
             label="معرض صور ولقطات شاشة إضافية للمشروع (Gallery Screenshots)"
             images={newProject.gallery || []}
-            onChange={(imgs) => setNewProject({ ...newProject, gallery: imgs })}
+            onChange={(imgs) => setNewProject((prev) => ({ ...prev, gallery: imgs }))}
           />
 
           <div className="admin-grid-2">

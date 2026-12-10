@@ -1,4 +1,4 @@
-﻿/* ---------- Services (expanding list) ---------- */
+/* ---------- Services (expanding list) ---------- */
 .svc-list {
   border-top: 1px solid var(--line);
 }
@@ -82,16 +82,26 @@
 .svc__panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.6s var(--ease);
+  opacity: 0;
+  transition:
+    grid-template-rows 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .svc.is-open .svc__panel {
   grid-template-rows: 1fr;
+  opacity: 1;
 }
 
 .svc__panel>div {
   overflow: hidden;
   padding-left: calc(clamp(1rem, 3vw, 2.4rem) + 2rem);
+  transform: translateY(-6px);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svc.is-open .svc__panel>div {
+  transform: translateY(0);
 }
 
 .svc__panel p {
@@ -107,6 +117,49 @@
   margin-bottom: 2.2rem;
   opacity: 0;
   transition: opacity 0.5s 0.25s;
+}
+
+.svc:nth-child(4n + 1) {
+  --svc-c: 234 93% 58%;
+  --svc-c-light: 234 85% 44%;
+}
+
+.svc:nth-child(4n + 2) {
+  --svc-c: 162 84% 46%;
+  --svc-c-light: 162 85% 28%;
+}
+
+.svc:nth-child(4n + 3) {
+  --svc-c: 265 88% 68%;
+  --svc-c-light: 265 75% 45%;
+}
+
+.svc:nth-child(4n + 4) {
+  --svc-c: 38 96% 58%;
+  --svc-c-light: 32 92% 36%;
+}
+
+.svc .tags li {
+  background: hsl(var(--svc-c) / 0.13);
+  border-color: hsl(var(--svc-c) / 0.38);
+  color: hsl(var(--svc-c));
+  font-weight: 500;
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+:root[data-theme="light"] .svc .tags li {
+  background: hsl(var(--svc-c-light) / 0.1);
+  border-color: hsl(var(--svc-c-light) / 0.32);
+  color: hsl(var(--svc-c-light));
+}
+
+.svc .tags li:hover {
+  transform: translateY(-2px);
+  background: hsl(var(--svc-c) / 0.22);
+}
+
+:root[data-theme="light"] .svc .tags li:hover {
+  background: hsl(var(--svc-c-light) / 0.18);
 }
 
 .svc.is-open .svc__panel p {

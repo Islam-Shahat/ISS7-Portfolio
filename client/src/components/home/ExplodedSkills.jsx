@@ -36,6 +36,46 @@ const renderTechIcon = (name) => {
     );
   }
 
+  if (lower.includes('tailwind')) {
+    return (
+      <svg className="tech-chip__svg" viewBox="0 0 24 24" fill="currentColor" style={{ color: '#38bdf8' }}>
+        <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z" />
+      </svg>
+    );
+  }
+  if (lower.includes('docker')) {
+    return (
+      <svg className="tech-chip__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M22 12.5c-1.2-.8-2.6-.9-4-.4-.3-1.4-1.2-2.6-2.5-3.4l-.6 2.1H2c0 4.5 2.8 8.2 8.5 8.2 5.4 0 9.6-2.8 11.5-6.5z" />
+        <path d="M5 10V7h3v3M9 10V7h3v3M13 10V7h3v3M9 7V4h3v3" />
+      </svg>
+    );
+  }
+  if (lower.includes('vercel') || lower.includes('next')) {
+    return (
+      <svg className="tech-chip__svg" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 3L2 20h20L12 3z" />
+      </svg>
+    );
+  }
+  if (lower.includes('sql') || lower.includes('postgres') || lower.includes('mongoose')) {
+    return (
+      <svg className="tech-chip__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <ellipse cx="12" cy="5" rx="9" ry="3" />
+        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+        <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
+      </svg>
+    );
+  }
+  if (lower.includes('algorithm') || lower.includes('problem') || lower.includes('ci/cd')) {
+    return (
+      <svg className="tech-chip__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="16 18 22 12 16 6" />
+        <polyline points="8 6 2 12 8 18" />
+      </svg>
+    );
+  }
+
   if (lower.includes('api')) {
     return (
       <svg className="tech-chip__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -108,39 +148,37 @@ export const ExplodedSkills = () => {
   const [bentoSkills, setBentoSkills] = useState(initialBentoSkills);
 
   useEffect(() => {
-    siteContentApi.getAll().then((res) => {
-      const content = res.data?.data;
-      if (content?.bentoSkills) {
-        setBentoSkills((prev) => ({ ...prev, ...content.bentoSkills }));
-      }
-    }).catch(() => {});
-
     skillApi.getAll().then((res) => {
       if (res.data?.success && Array.isArray(res.data.data) && res.data.data.length > 0) {
         const dbSkills = res.data.data;
         const updated = {
-          frontend: { ...initialBentoSkills.frontend, skills: [...initialBentoSkills.frontend.skills] },
-          backend: { ...initialBentoSkills.backend, skills: [...initialBentoSkills.backend.skills] },
-          foundations: { ...initialBentoSkills.foundations, skills: [...initialBentoSkills.foundations.skills] },
-          workflow: { ...initialBentoSkills.workflow, skills: [...initialBentoSkills.workflow.skills] }
+          frontend: { ...initialBentoSkills.frontend, skills: [] },
+          backend: { ...initialBentoSkills.backend, skills: [] },
+          foundations: { ...initialBentoSkills.foundations, skills: [] },
+          workflow: { ...initialBentoSkills.workflow, skills: [] }
         };
+        const seen = new Set();
 
         dbSkills.forEach((s) => {
-          const cat = (s.category || '').toLowerCase();
-          const skillObj = { name: s.name, core: (s.level || '').toLowerCase() === 'advanced' || (s.proficiency && s.proficiency >= 90) };
+          const name = (s.name || '').trim();
+          const key = name.toLowerCase();
+          if (!name || seen.has(key)) return;
+          seen.add(key);
+
+          const cat = (s.category || '').toLowerCase().trim();
+          const skillObj = {
+            name,
+            core: (s.level || '').toLowerCase() === 'advanced' || (s.proficiency && s.proficiency >= 90)
+          };
+
           if (cat === 'frontend') {
-            if (!updated.frontend.skills.some((x) => x.name.toLowerCase() === s.name.toLowerCase())) {
-              updated.frontend.skills.push(skillObj);
-            }
+            updated.frontend.skills.push(skillObj);
           } else if (cat === 'backend') {
-            if (!updated.backend.skills.some((x) => x.name.toLowerCase() === s.name.toLowerCase())) {
-              updated.backend.skills.push(skillObj);
-            }
+            updated.backend.skills.push(skillObj);
+          } else if (cat === 'foundations' || cat === 'cs' || cat === 'core') {
+            updated.foundations.skills.push(skillObj);
           } else {
-            if (!updated.workflow.skills.some((x) => x.name.toLowerCase() === s.name.toLowerCase()) &&
-                !updated.foundations.skills.some((x) => x.name.toLowerCase() === s.name.toLowerCase())) {
-              updated.workflow.skills.push(skillObj);
-            }
+            updated.workflow.skills.push(skillObj);
           }
         });
         setBentoSkills(updated);
@@ -330,7 +368,6 @@ export const ExplodedSkills = () => {
                 <span className="bento__tag">Client-Side Architecture</span>
                 <h3 className="bento__title">{bentoSkills.frontend.title}</h3>
               </div>
-              <span className="bento__count">{bentoSkills.frontend.skills.length} Technologies</span>
             </div>
             <div className="tech-matrix">
               {bentoSkills.frontend.skills.map((s, i) => (
@@ -371,7 +408,6 @@ export const ExplodedSkills = () => {
                 <span className="bento__tag">Distributed &amp; REST APIs</span>
                 <h3 className="bento__title">{bentoSkills.backend.title}</h3>
               </div>
-              <span className="bento__count">{bentoSkills.backend.skills.length} Technologies</span>
             </div>
             <div className="tech-matrix">
               {bentoSkills.backend.skills.map((s, i) => (
@@ -412,7 +448,6 @@ export const ExplodedSkills = () => {
                 <span className="bento__tag">Algorithms &amp; Core</span>
                 <h3 className="bento__title">{bentoSkills.foundations.title}</h3>
               </div>
-              <span className="bento__count">{bentoSkills.foundations.skills.length} Subjects</span>
             </div>
             <div className="tech-matrix">
               {bentoSkills.foundations.skills.map((s, i) => (
@@ -447,7 +482,6 @@ export const ExplodedSkills = () => {
                 <span className="bento__tag">CI/CD &amp; Storage</span>
                 <h3 className="bento__title">{bentoSkills.workflow.title}</h3>
               </div>
-              <span className="bento__count">{bentoSkills.workflow.skills.length} Tools</span>
             </div>
             <div className="tech-matrix">
               {bentoSkills.workflow.skills.map((s, i) => (

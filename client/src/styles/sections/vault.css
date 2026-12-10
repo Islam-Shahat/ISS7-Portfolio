@@ -218,6 +218,13 @@
   margin-bottom: 0.6rem;
 }
 
+.vc .tags li {
+  background: hsl(var(--brand) / 0.12);
+  border-color: hsl(var(--brand) / 0.32);
+  color: var(--brand-text);
+  font-weight: 500;
+}
+
 .vc__preview {
   position: relative;
   width: clamp(140px, 15vw, 175px);
